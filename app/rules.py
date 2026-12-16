@@ -34,3 +34,14 @@ def calculate_refund_amount(requested_cents: int, order_total_cents: int) -> int
 @helper("Returns true if the refund amount requires human review based on the limit.")
 def needs_human_approval(refund_cents: int) -> bool:
     return refund_cents >= 25000
+
+
+# --- stage: format_reply_message ---
+@helper("Returns the plain and short reply message for the customer.")
+def format_reply_message(refund_cents: int) -> str:
+    if refund_cents < 0:
+        raise ValueError("refund_cents cannot be negative")
+    if refund_cents == 0:
+        return "No refund was applied.\n\nSupport"
+    dollars = refund_cents / 100
+    return f"Your refund of ${dollars:.2f} has been processed.\n\nSupport"
