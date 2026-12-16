@@ -45,3 +45,9 @@ def format_reply_message(refund_cents: int) -> str:
         return "No refund was applied.\n\nSupport"
     dollars = refund_cents / 100
     return f"Your refund of ${dollars:.2f} has been processed.\n\nSupport"
+
+
+# --- stage: generate_idempotency_key ---
+@helper("Returns a unique idempotency key for money calls.")
+def generate_idempotency_key(ticket_id: str, order_id: str) -> str:
+    return f"idemp-{ticket_id}-{order_id}"
