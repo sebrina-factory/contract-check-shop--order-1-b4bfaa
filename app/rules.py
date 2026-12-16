@@ -28,3 +28,9 @@ def calculate_refund_amount(requested_cents: int, order_total_cents: int) -> int
     if requested_cents < 0:
         return requested_cents
     return min(requested_cents, order_total_cents)
+
+
+# --- stage: needs_human_approval ---
+@helper("Returns true if the refund amount requires human review based on the limit.")
+def needs_human_approval(refund_cents: int) -> bool:
+    return refund_cents >= 25000
