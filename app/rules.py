@@ -17,3 +17,14 @@ def helper(doc: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         HELPERS[fn.__name__] = {"fn": fn, "doc": doc}
         return fn
     return wrap
+
+import datetime  # noqa: E402,F401
+import math  # noqa: E402,F401
+
+
+# --- stage: calculate_refund_amount ---
+@helper("Returns the valid refund amount up to the order total.")
+def calculate_refund_amount(requested_cents: int, order_total_cents: int) -> int:
+    if requested_cents < 0:
+        return requested_cents
+    return min(requested_cents, order_total_cents)
